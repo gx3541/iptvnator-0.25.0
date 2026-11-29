@@ -33,10 +33,8 @@ jobs:
 
       - name: Build frontend and backend
         shell: pwsh
-        env:
-          NX_VERBOSE_LOGGING: 'true'
         run: |
-          pnpm run build:frontend
+          pnpm nx run web:build:production --output-style=stream
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           pnpm run build:backend
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

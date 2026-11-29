@@ -34,9 +34,14 @@ jobs:
         run: pnpm run typecheck:ci
 
       - name: Build frontend and backend
+	 shell: pwsh
+ 	 env:
+		NX_VERBOSE_LOGGING: 'true'
         run: |
-          pnpm run build:frontend
-          pnpm run build:backend
+      pnpm run build:frontend
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }	
+      pnpm run build:backend
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Package Windows app
         run: pnpm run make:app

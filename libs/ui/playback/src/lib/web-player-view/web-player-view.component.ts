@@ -403,6 +403,40 @@ export class WebPlayerViewComponent implements OnDestroy {
             this.liveAutoFormat.started();
     }
 
+    retryPlayback(binding?: PlaybackBinding): void {
+        const controller = this.recovery as unknown as {
+            retryPlayback?: (binding?: PlaybackBinding) => void;
+            retry?: (binding?: PlaybackBinding) => void;
+        };
+        if (typeof controller.retryPlayback === 'function') {
+            controller.retryPlayback(binding);
+            return;
+        }
+        if (typeof controller.retry === 'function') {
+            controller.retry(binding);
+            return;
+        }
+        this.reloadToken.update((token) => token + 1);
+    }
+
+    requestRecommendedPlayer(target: PlaybackRecommendationTarget): void {
+        const controller = this.recovery as unknown as {
+            requestRecommendedPlayer?: (
+                target: PlaybackRecommendationTarget
+            ) => void;
+            selectRecommendedPlayer?: (
+                target: PlaybackRecommendationTarget
+            ) => void;
+        };
+        if (typeof controller.requestRecommendedPlayer === 'function') {
+            controller.requestRecommendedPlayer(target);
+            return;
+        }
+        if (typeof controller.selectRecommendedPlayer === 'function') {
+            controller.selectRecommendedPlayer(target);
+        }
+    }
+
     handleTimeUpdate(
         event: PlayerTimeUpdate,
         ownership: PlaybackApplicationOwnership

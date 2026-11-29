@@ -1,0 +1,32 @@
+從你的搜尋結果已經把真正的 Shaka 播放器引擎目錄鎖定出來了！看第 4 行：
+
+libs/ui/playback/src/lib/shaka-engine/shaka-module.types.ts
+
+在 0.25.0 這個版本中，Shaka 播放器引擎被獨立放在 libs\ui\playback\src\lib\shaka-engine\ 底下，而不是舊版散落在其他地方。
+
+1. 列出 shaka-engine 目錄與設定頁面的實際檔案
+請在 PowerShell 執行以下指令，查看 shaka-engine 裡面有哪些檔案，以及設定頁面的檔案位置：
+
+
+
+在第 154 行建立 new module.Player()，第 163 行呼叫 player.configure(...) 套用 DRM，這就是讓 DASH（Shaka Player）吃進自訂緩衝秒數（10～30 秒）的核心位置。
+
+1. 你需要修改的精確檔案清單
+Shaka 播放階段核心（必改）libs\ui\playback\src\lib\shaka-engine\shaka-video-session.ts
+→ 在建立 player 後、呼叫 player.load(...) 前，呼叫 player.configure(...) 設定 streaming.bufferingGoal、rebufferingGoal 與 bufferBehind。
+
+設定介面與預設值（建議一併改，方便全專案型別一致）
+
+libs\shared\interfaces\src\lib\settings.interface.ts
+
+libs\services\src\lib\settings-store.defaults.ts
+
+Playback 設定畫面（提供 UI 選項）
+
+apps\web\src\app\settings\settings-playback-section.component.ts
+
+apps\web\src\app\settings\settings-playback-section.component.html
+（若表單控制項是由 settings-form.facade.ts 或 settings-form.utils.ts 建立，也要把新欄位加進去。）
+
+2. shaka-video-session.ts 的修改方式
+在 shaka-video-session.ts 中，建立 player 並設定完 drm 之後，加入 streaming 緩衝組態（假設緩衝秒數限制在 10～30 秒）：

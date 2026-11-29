@@ -1,0 +1,11 @@
+太好了！搜尋結果已經把兩個呼叫 new ShakaVideoSession 的地方精準找出來了：
+
+1. libs\ui\playback\src\lib\art-player\art-player-source-session.ts（第 248 行附近）
+
+libs\ui\playback\src\lib\html-video-player\html-video-player.component.ts（第 339 行附近）
+
+2.libs\shared\interfaces\src\lib\settings.interface.ts
+
+3.libs\services\src\lib\settings-store.defaults.ts
+
+4.apps\web\src\app\settings\settings-playback-section.component.ts 與 settings-playback-section.component.html

@@ -1,8 +1,0 @@
-最後兩處小綁定（範本與 SettingsStore 確認）
-在 web-player-view.component.html 傳入 [dashBufferDuration]="dashBufferDuration()"：
-找到 <app-html-video-player ... /> 那一段，加上 [dashBufferDuration]="dashBufferDuration()"（若 ArtPlayer 是在外層或有對應元件，也可一併傳入）。
-
-確認 libs\services\src\lib\settings-store.service.ts：
-如果編譯時提示 Property 'dashBufferDuration' does not exist on type 'SettingsStore'，只要在 settings-store.service.ts 裡像 showCaptions / recordingFolder 一樣暴露一個 readonly dashBufferDuration = ... computed signal（從目前 settings 讀取並套用 10～30 秒夾值）即可。
-
-你可以先跑一次建置看看 TypeScript 是否有缺漏；若遇到任何型別錯誤，把錯誤訊息貼上來，我幫你一併修掉。

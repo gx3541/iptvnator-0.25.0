@@ -1,0 +1,51 @@
+﻿name: Build Windows EXE
+
+on:
+workflow_dispatch:
+push:
+branches:
+  - main
+  - master
+
+jobs:
+build-win:
+runs-on: windows-latest
+env:
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v4
+
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: '22'
+
+  - name: Setup pnpm
+    uses: pnpm/action-setup@v4
+    with:
+      version: '10.33.0'
+
+  - name: Install dependencies
+    run: pnpm install
+
+  - name: Typecheck
+    run: pnpm run typecheck:ci
+
+  - name: Build frontend and backend
+    run: |
+      pnpm run build:frontend
+      pnpm run build:backend
+
+  - name: Package Windows app
+    run: pnpm run make:app
+
+  - name: Upload Windows EXE artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: iptvnator-windows-exe
+      path: |
+        dist/**/*.exe
+        out/**/*.exe
+      if-no-files-found: warn

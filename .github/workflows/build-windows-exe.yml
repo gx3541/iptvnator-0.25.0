@@ -43,7 +43,7 @@ jobs:
         run: pnpm run make:app
 
       - name: Upload Windows EXE artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: iptvnator-windows-exe
           path: |
